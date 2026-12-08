@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام مبيعات ومخزون لمحل صغير - بديل ملف الإكسل</title>
+<meta name="description" content="أضف منتجاتك، بع، والمخزون ينقص تلقائياً مع تنبيه نقص، تقرير يومي، فاتورة للطباعة، وتصدير CSV لإكسل.">
+<link rel="icon" href="data:,">
+<style>
+:root{--p:#7c2d12;--a:#b45309;--bg:#faf7f5;--t:#2b2118;--m:#6b5d52;--b:#e7ddd4;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+header{background:var(--p);color:#fff;padding:12px 16px;font-weight:800;font-size:18px}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:4;overflow-x:auto}
+nav button{flex:1;min-width:92px;border:0;background:none;padding:13px 8px;font:inherit;font-weight:700;color:var(--m);cursor:pointer;border-bottom:3px solid transparent;min-height:48px}
+nav button.on{color:var(--p);border-color:var(--p)}
+main{max-width:900px;margin:auto;padding:14px}
+.panel{background:#fff;border:1px solid var(--b);border-radius:var(--r);padding:14px;margin-bottom:12px}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:14px}
+input,select{width:100%;padding:11px;border:1px solid #cdbfb3;border-radius:10px;font:inherit;background:#fff}
+.g2{display:grid;gap:10px}@media(min-width:620px){.g2{grid-template-columns:1fr 1fr}}
+.btn{background:var(--p);color:#fff;border:0;border-radius:var(--r);padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn.alt{background:#fff;color:var(--p);border:1px solid var(--p)}.btn.sm{min-height:36px;padding:4px 10px}
+.err{color:#b42318;font-size:14px;min-height:20px}
+.warn{background:#fff4e5;border:1px solid #f5c37a;border-radius:var(--r);padding:10px 14px;margin-bottom:12px;color:#7a4300}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--b);text-align:start;white-space:nowrap}
+.low{color:#b42318;font-weight:800}
+.big{font-size:26px;font-weight:800;color:var(--p)}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.k div{background:#fff;border:1px solid var(--b);border-radius:var(--r);padding:12px;text-align:center}
+.k small{display:block;color:var(--m)}
+.muted{color:var(--m)}.tot{font-size:20px;font-weight:800}
+#inv{display:none}
+@media print{body>*:not(#inv){display:none!important}#inv{display:block;padding:20px;background:#fff;color:#000}#inv table td,#inv table th{border:1px solid #999}}
+</style></head><body>
+<header>نظام المبيعات والمخزون</header>
+<nav id="tabs"><button data-t="sell" class="on">بيع</button><button data-t="prod">المنتجات</button><button data-t="rep">تقرير اليوم</button><button data-t="hist">المبيعات</button></nav>
+<main id="m"></main><div id="inv"></div>
+<script src="app.js"></script></body></html>
